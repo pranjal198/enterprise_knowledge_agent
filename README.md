@@ -1,102 +1,106 @@
 # Enterprise Knowledge Assistant
 
-A full-stack AI application that enables users to interact with PDF documents using **Retrieval-Augmented Generation (RAG)** and an **agentic tool-calling architecture**.
-
-Built with React, FastAPI, Google Gemini, LangChain, and ChromaDB.
+Enterprise Knowledge Assistant — Full-Stack Agentic RAG Platform built with Python, FastAPI, React, Vite, LangChain, Google Gemini, ChromaDB, and PostgreSQL.
 
 ## Features
 
-- **PDF Question Answering:** Upload documents and ask questions using RAG.
-- **Semantic Search:** Retrieve relevant document chunks using vector embeddings.
-- **AI Agent:** Dynamically selects and executes tools based on user queries.
-- **Calculator Tool:** Performs mathematical calculations.
-- **Web Search Tool:** Retrieves external information using Tavily.
-- **Document Search Tool:** Answers questions using uploaded documents.
+- **PDF Document Ingestion & RAG Q&A**: Efficient ingestion of PDF documents with semantic vector search powered by Gemini Embeddings and ChromaDB.
+- **Agentic Tool-Calling Workflow**: Intelligent routing via LangChain and Google Gemini dynamically executing across Document Search, Tavily Web Search, and Calculator tools.
+- **Persistent Conversational Memory**: Full message history tracking and conversational context across multi-turn user interactions.
+- **Production Security**: Robust JWT authentication and authorization safeguarding document uploads and user resources.
+- **PostgreSQL & Async Background Tasks**: Reliable PostgreSQL persistence using SQLAlchemy ORM alongside asynchronous background task processing for document ingestion.
+- **Automated Testing**: Comprehensive Pytest test suite ensuring reliable backend functionality and API stability.
 
 ## Tech Stack
 
-- **Frontend:** React, JavaScript, Vite
-- **Backend:** Python, FastAPI
-- **LLM:** Google Gemini
-- **AI Framework:** LangChain
-- **Vector Database:** ChromaDB
-- **Embeddings:** Gemini Embedding
-- **Web Search:** Tavily
+- **Frontend**: React, JavaScript, Vite
+- **Backend & Security**: Python, FastAPI, JWT Authentication, Asynchronous Background Processing, SQLAlchemy, PostgreSQL
+- **AI & Vector Search**: Google Gemini, LangChain, Gemini Embeddings, ChromaDB, Tavily Web Search
+- **Testing**: Pytest
 
 ## Project Structure
 
-```text
-enterprise-knowledge-assistant/
+```
+enterprise_knowledge_agent/
 ├── backend/
 │   ├── app/
-│   │   ├── agent/
-│   │   ├── core/
-│   │   ├── generation/
-│   │   ├── ingestion/
-│   │   └── retrieval/
-│   └── requirements.txt
+│   │   ├── agent/         # LangChain agent workflow & tool definitions
+│   │   ├── api/           # FastAPI routers and endpoints
+│   │   ├── auth/          # JWT authentication & security dependencies
+│   │   ├── core/          # App models and core configurations
+│   │   ├── database/      # SQLAlchemy DB models and session management
+│   │   ├── generation/    # Gemini LLM response generation logic
+│   │   ├── ingestion/     # PDF loading, text chunking, and embedding
+│   │   ├── retrieval/     # ChromaDB vector store integration & search
+│   │   ├── tasks/         # Async background task handlers
+│   │   └── main.py        # FastAPI application entry point
+│   ├── alembic/           # Database migration scripts
+│   ├── tests/             # Automated test suite (pytest)
+│   └── requirements.txt   # Python dependencies
 ├── data/
-│   └── documents/
-├── frontend/
-│   └── src/
-├── .gitignore
+│   └── documents/         # Stored document files
+├── frontend/              # React + Vite UI application
 └── README.md
 ```
 
 ## Getting Started
 
-### 1. Clone the repository
+### Prerequisites
 
-```bash
-git clone https://github.com/pranjal198/enterprise_knowledge_agent.git
-cd enterprise-knowledge-assistant
-```
+- Python 3.10+
+- Node.js 18+
+- PostgreSQL database instance
 
-### 2. Configure environment variables
+### Environment Setup
 
-Create a `.env` file in the project root:
+Create a `.env` file inside the `backend` directory with the following environment variables:
 
 ```env
-GOOGLE_API_KEY=your_gemini_api_key
+GOOGLE_API_KEY=your_google_gemini_api_key
 TAVILY_API_KEY=your_tavily_api_key
+DATABASE_URL=postgresql://user:password@localhost:5432/enterprise_knowledge_db
+JWT_SECRET=your_jwt_secret_key
 ```
 
-### 3. Install and run the backend
+### Installation & Setup
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-cd backend
-pip install -r requirements.txt
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
+1. **Clone the Repository**
 
-### 4. Run the frontend
+   ```bash
+   git clone https://github.com/pranjal198/enterprise_knowledge_agent.git
+   cd enterprise_knowledge_agent
+   ```
 
-In a separate terminal:
+2. **Backend Setup**
+
+   ```bash
+   cd backend
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   pip install -r requirements.txt
+   uvicorn app.main:app --reload
+   ```
+
+3. **Frontend Setup**
+
+   ```bash
+   cd ../frontend
+   npm install
+   npm run dev
+   ```
+
+### Running Tests
+
+Execute the automated test suite using Pytest:
 
 ```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## Running Tests
-
-From the `backend` directory:
-
-```powershell
-..\.venv\Scripts\python.exe -m pytest
+cd backend
+pytest
 ```
 
 ## Future Improvements
 
-- Conversation memory and chat history
-- Hybrid search and reranking
-- User authentication
-- Streaming responses
-- Docker-based deployment
-
----
-
-**Built to explore practical RAG systems, LLM tool calling, and AI agent orchestration.**
+- **Hybrid Search & Reranking**: Combining dense vector embeddings with BM25 keyword search and cross-encoder reranking.
+- **Streaming Responses**: Real-time token streaming using Server-Sent Events (SSE) or WebSockets.
+- **RAG Evaluation**: Continuous quality evaluation using frameworks like Ragas or OpenAI Evals.
+- **Docker Containerization**: Full Docker containerization with docker-compose for single-command orchestration.
